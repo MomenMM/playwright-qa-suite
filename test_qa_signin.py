@@ -1,10 +1,11 @@
 from playwright.sync_api import Page, expect
+from home_page import HomePage
+from helpers import login_step
 
 
 def test_signin_qa(page: Page, env_config):
+    homepage = HomePage(page)
     page.goto("./")
-    page.get_by_test_id("account-link").click() # there are two sign in links. we are aiming for the top banner one.
-    page.get_by_role("textbox", name="Email").fill(env_config["email"])
-    page.get_by_role("textbox", name="password").fill(env_config["password"])
-    page.get_by_role("button", name="sign in").click()
+    homepage.banner_account_link.click() # there are two sign in links. we are aiming for the top banner one.
+    login_step(page, env_config)
     expect(page.get_by_role("heading", name="Hi, Demo")).to_be_visible()
