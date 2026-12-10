@@ -67,5 +67,6 @@ Every push and pull request runs the suite on GitHub Actions: `ubuntu-latest`, P
 
 ## Target
 
-The public QA sandbox at [playwithweb.com/qa](https://playwithweb.com/qa/). 
+The public QA sandbox at [playwithweb.com/qa](https://playwithweb.com/qa/).
+
 test_api_users.py calls the public demo API at [reqres.in](https://reqres.in).
